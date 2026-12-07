@@ -39,6 +39,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor/
-  - "*.sh"
   - README.md
   - DESIGN.md
