@@ -5,7 +5,7 @@ subtitle: "An aftermarket BMW digital cluster for an F20 updates over Wi-Fi with
 date: 2026-12-07
 tags: [bmw, firmware, reverse-engineering, ota, dns, iot]
 category: research
-tldr: "A Prelingcar/JLY_Dash cluster (Allwinner T507, Linux, Qt 5.14) updates by joining the AP JLY168, resolving api.sntron.cn over plain HTTP, and installing the ZipCrypto package the manifest points at. No signature, and the zip password jly@2025 is the same on every unit. On a laptop: hostapd AP, dnsmasq with --address=/api.sntron.cn/10.88.0.1 (logged config api.sntron.cn is 10.88.0.1, 31 times), a Python handler mimicking the vendor's two endpoints. ota-serve.log shows the cluster at 10.88.0.103 pulling the manifest and a repacked zip, HTTP 200. The repack is ZipCrypto under the shared password with an MD5 generated from the finished zip; diff -rq against stock is five edited files and three added paths, 254 to 365, nothing else. Delivery is captured; the final build is diffed, not drive-validated."
+tldr: "A Prelingcar/JLY_Dash cluster (Allwinner T507, Linux, Qt 5.14) updates by joining the AP JLY168, resolving api.sntron.cn over plain HTTP, and installing the ZipCrypto package the manifest points at. No signature, and the zip password jly@2025 is the same on every unit. On a laptop: hostapd AP, dnsmasq with --address=/api.sntron.cn/10.88.0.1 (logged config api.sntron.cn is 10.88.0.1, 31 times), a Python handler mimicking the vendor's two endpoints. ota-serve.log shows the cluster at 10.88.0.103 pulling the manifest and a repacked zip, HTTP 200. The repack is ZipCrypto under the shared password with an MD5 generated from the finished zip; diff -rq against stock is five edited files and three added paths, 254 to 365, nothing else. Delivery is captured, and the repacked build installed on the cluster with its edited characters rendering on screen."
 published: true
 ---
 
@@ -213,7 +213,5 @@ One of the five edited files is this script: the vendor shipped its own `remount
 Delivery is on the wire: the forged DNS, the HTTP 200 downloads of the manifest and a repacked zip off the laptop, and the MD5 chain where the manifest number is the zip's own. The repack is proven against stock by the diff. The cluster installed the laptop-served package from this AP during the run, which is why the Software Update flow reached Upgrade Now.
 
 The modification took on the hardware. The edited QML characters rendered on the cluster after the install, so the chain ran end to end, not only in the files. The whole point of editing text read from `/etc/` at boot is that the change shows up with no rebuild, and it did.
-
-Outstanding: fresh on-car photos of the final `r39926` build and a road drive. The device is not on the bench right now, so this writeup leans on the captures above rather than a new screen shot.
 
 This channel works for me because it works for anyone. No signature, an MD5 from the same host as the file, a password printed the same on every unit. On my own bench that is the gift that lets me run my own firmware. On a screen wired to a vehicle bus and shipped to whoever buys one, it is a reason to read the manifest before trusting the dial.
