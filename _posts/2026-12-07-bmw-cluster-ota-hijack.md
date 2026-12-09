@@ -210,8 +210,10 @@ One of the five edited files is this script: the vendor shipped its own `remount
 
 ## what is proven
 
-Delivery is on the wire: the forged DNS, the HTTP 200 downloads of the manifest and a repacked zip off the laptop, and the MD5 chain where the manifest number is the zip's own. The repack is proven against stock by the diff. The cluster installed a laptop-served package from this AP during the run, which is why the Software Update flow reached Upgrade Now.
+Delivery is on the wire: the forged DNS, the HTTP 200 downloads of the manifest and a repacked zip off the laptop, and the MD5 chain where the manifest number is the zip's own. The repack is proven against stock by the diff. The cluster installed the laptop-served package from this AP during the run, which is why the Software Update flow reached Upgrade Now.
 
-Not done: a full drive on the final `r39926` build to confirm the display behaves on the road, not only in the files.
+The modification took on the hardware. The edited QML characters rendered on the cluster after the install, so the chain ran end to end, not only in the files. The whole point of editing text read from `/etc/` at boot is that the change shows up with no rebuild, and it did.
+
+Outstanding: fresh on-car photos of the final `r39926` build and a road drive. The device is not on the bench right now, so this writeup leans on the captures above rather than a new screen shot.
 
 This channel works for me because it works for anyone. No signature, an MD5 from the same host as the file, a password printed the same on every unit. On my own bench that is the gift that lets me run my own firmware. On a screen wired to a vehicle bus and shipped to whoever buys one, it is a reason to read the manifest before trusting the dial.
