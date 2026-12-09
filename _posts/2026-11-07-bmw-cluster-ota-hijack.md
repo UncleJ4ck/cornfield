@@ -2,7 +2,7 @@
 layout: post
 title: "I became the update server for my own instrument cluster"
 subtitle: "An aftermarket BMW digital cluster for an F20 updates over Wi-Fi with no signature, an integrity MD5 served from the same host as the file, and a zip password shared across every unit. I stood the vendor's update server up on a laptop, forged the DNS answer for api.sntron.cn, and the cluster downloaded and installed a firmware package I repacked. Every command and capture below is verbatim."
-date: 2026-12-07
+date: 2026-11-07
 tags: [bmw, firmware, reverse-engineering, ota, dns, iot]
 category: research
 tldr: "A Prelingcar/JLY_Dash cluster (Allwinner T507, Linux, Qt 5.14) updates by joining the AP JLY168, resolving api.sntron.cn over plain HTTP, and installing the ZipCrypto package the manifest points at. No signature, and the zip password jly@2025 is the same on every unit. On a laptop: hostapd AP, dnsmasq with --address=/api.sntron.cn/10.88.0.1 (logged config api.sntron.cn is 10.88.0.1, 31 times), a Python handler mimicking the vendor's two endpoints. ota-serve.log shows the cluster at 10.88.0.103 pulling the manifest and a repacked zip, HTTP 200. The repack is ZipCrypto under the shared password with an MD5 generated from the finished zip; diff -rq against stock is five edited files and three added paths, 254 to 365, nothing else. Delivery is captured, and the repacked build installed on the cluster with its edited characters rendering on screen."
