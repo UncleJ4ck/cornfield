@@ -21,7 +21,9 @@ That photo is the on-device view. It does not prove who served the package, beca
 
 Prelingcar/JLY_Dash unit: Allwinner T507, embedded Linux, Qt 5.14, firmware `BMW@20251211 r39914`. A 6-pin automotive plug carries power, ignition and the vehicle bus, and is the only link to the car.
 
-![The 6-pin automotive harness seated in the back of the dash.]({{ '/assets/img/posts/cockpit-harness.jpg' | relative_url }})
+![The cluster's own Set Mobile Hotspot screen showing SSID JLY168 and password 12345678.]({{ '/assets/img/posts/cockpit-ap-ssid.jpg' | relative_url }})
+
+The cluster prints the network it will trust: `SSID JLY168`, `PASSWD 12345678`. That is the AP my laptop stands up, so the device associates to me on its own.
 
 Left alone, the cluster resolves the vendor hostname and fetches a manifest from a Tencent Cloud host in plain HTTP.
 
