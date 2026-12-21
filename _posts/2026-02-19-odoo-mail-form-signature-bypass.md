@@ -166,6 +166,10 @@ The fix is the `or form_has_email_cc` in the condition, and it is the right shap
 
 Two details worth keeping. `consteq` is a constant-time comparison, so the HMAC check is not itself a timing oracle. And the signature still covers only `email_to` and `email_cc`, which is the limitation the maintainer flagged at the time: the structural answer is signing every server-side field, and that remains outstanding work rather than something this commit closed.
 
+## the pattern
+
+A signature check guarded by a truthiness test on one of the signed fields is a check the caller can skip by omitting that field. The shape generalizes past HMAC: any validation gated on `if input_X` is validation the caller opts into. Grep for `if kwargs.get(` or `if request.POST.get(` before a verification call. If the missing-field path still reaches the privileged action, the guard is decorative.
+
 ## references
 
 - [website form controller on GitHub](https://github.com/odoo/odoo/blob/0f577f1d3a9bf80991b043695bfde9510593e301/addons/website/controllers/form.py)

@@ -286,6 +286,10 @@ Read that number as approximate, because the instrument is crude in two ways I c
 
 Worth saying plainly: none of those 19 is a finding. The shape is a prerequisite, not a bug. It matters only when the wizard holds something, which is exactly why `base_import.import` was the loud one: its `Binary(attachment=False)` field put the uploaded bytes in the row itself. `mail.template.preview` and `mail.activity.schedule` are the two on that list I would read next, because both touch rendering or scheduling on behalf of a caller.
 
+## the pattern
+
+When a framework changes its isolation model (Odoo's TransientModel stopped scoping by creator in 14.0), every downstream consumer inherits the new, weaker default. The fix is never per-model whack-a-mole. It is a default rule at the base class, so new wizards are born scoped. Until that ships, the sweep is the asset: any TransientModel with an ACL and no record rule is a candidate, and the ones holding uploaded bytes or rendered templates are the loud ones.
+
 ## references
 
 - [`base_import` on GitHub](https://github.com/odoo/odoo/tree/19.0/addons/base_import)

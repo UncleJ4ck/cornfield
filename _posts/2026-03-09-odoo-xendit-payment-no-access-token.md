@@ -184,6 +184,10 @@ The commit also patches `generate_access_token` in the tests, which is the part 
 
 The vulnerable three-line version quoted earlier is the one running in the `odoo:19.0` image I tested, which is where the `draft -> error` proof was captured. The report was accepted (final Medium 5.3, `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N`, after Odoo requalified integrity to low) and Odoo resolved it on 2026-06-23 in commit [`6cea53e0`](https://github.com/odoo/odoo/commit/6cea53e0ae7287a4aaffc10efa2730511e8309cf). No CVE was assigned; Odoo handled it as a normal commit.
 
+## the pattern
+
+When a large application implements the same flow N times (one per payment provider, one per auth backend, one per export format), the authorization check lives in the shared base only if someone put it there. Otherwise each implementation carries its own, and you only need one to forget the line. The hunt is cheap: line up the route signatures in a column and look for the missing field. The fix is always the same line the siblings already have.
+
 ## references
 
 - [payment_xendit controller on GitHub](https://github.com/odoo/odoo/blob/0f577f1d3a9bf80991b043695bfde9510593e301/addons/payment_xendit/controllers/main.py)

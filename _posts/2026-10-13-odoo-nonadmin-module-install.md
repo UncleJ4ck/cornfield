@@ -177,6 +177,10 @@ The finding did not change and the mechanism reads better for it. "There is no c
 
 Odoo moved it High to Low on the ground that the attacker cannot select an arbitrary module and the actor is an internal user. I tried one escalation, chaining a sibling finding's free module selection to install `payment_demo` and publish a money-free payment provider to anonymous visitors, with a runtime PoC. It was rejected on two grounds: impact does not transfer between reports, and the actor was still inside Odoo's internal trust boundary. I had said in advance that I would drop it if they held, so I dropped it.
 
+## the pattern
+
+A helper that calls `sudo()` on itself and then invokes an admin-gated method will satisfy that method's own permission check, because the check sees the elevated context. The question is never "does the target method check permissions" but "does the caller elevate before reaching it." Grep for `self.sudo().<admin_method>()` in a function reachable by a non-admin. The fix shape is always the same: move elevation down to the narrowest write that needs it, and move the authorization decision up to a named method that runs before elevation.
+
 ## references
 
 - [`account` fix, `3442814d5`](https://github.com/odoo/odoo/commit/3442814d57cd9420d7dc6d022d15cd5d1b3def74)
