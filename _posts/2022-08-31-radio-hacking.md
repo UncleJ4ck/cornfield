@@ -44,7 +44,7 @@ The ISM bands used for unlicensed short-range devices are regulated by region:
 
 The RFM12B ships in region-specific variants; the 868 MHz version (suffix `-S2`) is the European part.
 
-![AM vs FM vs raw signal — OOK is a degenerate AM scheme]({{ '/assets/img/posts/radio-5.png' | relative_url }})
+![AM vs FM vs raw signal. OOK is a degenerate AM scheme]({{ '/assets/img/posts/radio-5.png' | relative_url }})
 
 ---
 
@@ -109,7 +109,7 @@ At 433 MHz the same formula gives 173 mm. The `3.3V` supply voltage limits the a
 
 Solder an 86 mm wire to the antenna pad. Tolerance of a few millimeters does not matter much at these frequencies.
 
-![Arduino UNO connected to RFM12B via SPI — Fritzing wiring diagram]({{ '/assets/img/posts/radio-8.png' | relative_url }})
+![Arduino UNO connected to RFM12B via SPI, Fritzing wiring diagram]({{ '/assets/img/posts/radio-8.png' | relative_url }})
 
 ### the Arduino sketch
 
@@ -153,7 +153,7 @@ This sends a 4-byte structured payload at 868 MHz every 500ms. The `counter` fie
 
 ### the receiver: RTL-SDR
 
-![RTL-SDR V3 USB dongle — RTL2832U R820T2 chipset]({{ '/assets/img/posts/radio-3.png' | relative_url }})
+![RTL-SDR V3 USB dongle, RTL2832U R820T2 chipset]({{ '/assets/img/posts/radio-3.png' | relative_url }})
 
 The **RTL-SDR** is a repurposed digital TV receiver used as a wideband software-defined radio. Costs $25-30. Covers roughly 25 MHz to 1.7 GHz with some gaps. Enough to see 868 MHz.
 
@@ -187,7 +187,7 @@ gqrx
 
 Set center frequency to 868.000 MHz. Set sample rate to 2.4 MSPS. Enable the waterfall view (spectrum over time).
 
-![GQRX waterfall centered at 868.000 MHz — signal spike visible on transmission]({{ '/assets/img/posts/radio-10.png' | relative_url }})
+![GQRX waterfall centered at 868.000 MHz, signal spike visible on transmission]({{ '/assets/img/posts/radio-10.png' | relative_url }})
 
 When the Arduino transmits, you will see a bright spike in the waterfall repeating every ~500ms. This confirms the hardware works and tells you the exact frequency offset from 868 MHz center.
 

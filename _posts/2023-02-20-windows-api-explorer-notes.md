@@ -22,7 +22,7 @@ This is the floor. Kernel mode. User mode. How they communicate. What lives wher
 
 The x86/x64 architecture defines four privilege levels, "rings" numbered 0 through 3. Windows uses two of them:
 
-![CPU privilege rings — Ring 0 is kernel, Ring 3 is user applications]({{ '/assets/img/posts/winapi-2.png' | relative_url }})
+![CPU privilege rings: Ring 0 is kernel, Ring 3 is user applications]({{ '/assets/img/posts/winapi-2.png' | relative_url }})
 
 - **Ring 3 (User Mode):** where your applications run. Restricted access to hardware, memory, and CPU instructions. An attempt to execute a privileged instruction raises `#GP` (General Protection Fault).
 - **Ring 0 (Kernel Mode):** where the OS kernel, HAL, and device drivers run. Unrestricted. A bug here crashes the entire system.
@@ -106,7 +106,7 @@ The number in `eax` is the **System Service Number (SSN)**. These are not stable
 
 ### SharedUserData
 
-`SharedUserData` is the user-mode alias for `_KUSER_SHARED_DATA`, a kernel structure mapped **read-only** at `0x7FFE0000` in every user-mode process on x64 Windows. The kernel keeps this page updated; ring-3 code can read it without a syscall. It holds frequently-polled data: tick count, system time, time zone bias, and the syscall mechanism selector at `+0x308` (the `SystemCall` field). The branch `jne KiFastSystemCall` switches to the `int 0x2e` path on VMs or old hardware that cannot use `syscall` in user mode. On native x64 this check is always false — the `syscall` instruction is mandatory in AMD64 — so the branch exists purely for backward compatibility.
+`SharedUserData` is the user-mode alias for `_KUSER_SHARED_DATA`, a kernel structure mapped **read-only** at `0x7FFE0000` in every user-mode process on x64 Windows. The kernel keeps this page updated; ring-3 code can read it without a syscall. It holds frequently-polled data: tick count, system time, time zone bias, and the syscall mechanism selector at `+0x308` (the `SystemCall` field). The branch `jne KiFastSystemCall` switches to the `int 0x2e` path on VMs or old hardware that cannot use `syscall` in user mode. On native x64 this check is always false. The `syscall` instruction is mandatory in AMD64, so the branch exists purely for backward compatibility.
 
 ```
 0x7FFE0000   KUSER_SHARED_DATA base (read-only to ring 3)
@@ -169,7 +169,7 @@ NtAllocateVirtualMemory  ->  SSN = (previous + 1)
 NtReadVirtualMemory   ->  SSN = target + 1
 ```
 
-It walks outward (±1, ±2, ...) until it finds an unhooked neighbor and adjusts the recovered SSN by the offset. This works as long as at least one neighbor in the table is unpatched — which is almost always true because EDRs hook only the functions they care about, not the entire table.
+It walks outward (±1, ±2, ...) until it finds an unhooked neighbor and adjusts the recovered SSN by the offset. This works as long as at least one neighbor in the table is unpatched, which is almost always true because EDRs hook only the functions they care about, not the entire table.
 
 **SysWhispers3** automates both techniques and can embed the stub bytes directly into the shellcode or resolve at runtime, with support for EGG hunting (scanning for the `0xB8` pattern across the NTDLL `.text` range when the export table is unavailable).
 
@@ -240,19 +240,19 @@ The **Import Address Table (IAT)** is populated by the loader when the PE is map
 
 | Index | Constant | Contents |
 |-------|----------|---------|
-| 0 | `IMAGE_DIRECTORY_ENTRY_EXPORT` | Export table — function names, ordinals, RVAs |
-| 1 | `IMAGE_DIRECTORY_ENTRY_IMPORT` | Import descriptor array — DLL names, IAT |
+| 0 | `IMAGE_DIRECTORY_ENTRY_EXPORT` | Export table: function names, ordinals, RVAs |
+| 1 | `IMAGE_DIRECTORY_ENTRY_IMPORT` | Import descriptor array: DLL names, IAT |
 | 2 | `IMAGE_DIRECTORY_ENTRY_RESOURCE` | `.rsrc` section root |
-| 3 | `IMAGE_DIRECTORY_ENTRY_EXCEPTION` | `.pdata` — RUNTIME_FUNCTION array for stack unwinding |
+| 3 | `IMAGE_DIRECTORY_ENTRY_EXCEPTION` | `.pdata`: RUNTIME_FUNCTION array for stack unwinding |
 | 4 | `IMAGE_DIRECTORY_ENTRY_SECURITY` | Authenticode signature (file offset, not RVA) |
 | 5 | `IMAGE_DIRECTORY_ENTRY_BASERELOC` | Base relocation blocks |
 | 6 | `IMAGE_DIRECTORY_ENTRY_DEBUG` | Debug directory array |
 | 9 | `IMAGE_DIRECTORY_ENTRY_TLS` | TLS directory (callbacks, static TLS slot) |
-| 10 | `IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG` | Load config — SEH table, CFG bitmap, stack cookie, CET |
+| 10 | `IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG` | Load config: SEH table, CFG bitmap, stack cookie, CET |
 | 12 | `IMAGE_DIRECTORY_ENTRY_IAT` | IAT range (used by loader to mark pages RO after binding) |
 | 14 | `IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR` | CLR/.NET metadata |
 
-Entries 7, 8, 11, and 13 exist but are rarely populated in modern PE files. Security (index 4) uses a **file offset**, not an RVA — the only directory that does — because the Authenticode signature covers the mapped image and must be located before mapping.
+Entries 7, 8, 11, and 13 exist but are rarely populated in modern PE files. Security (index 4) uses a **file offset**, not an RVA. The only directory that does, because the Authenticode signature covers the mapped image and must be located before mapping.
 
 Index 3 (exception directory) is critical for x64: it is the `RUNTIME_FUNCTION` array that tells the unwinder where each function's prologue, epilogue, and frame data are. Shellcode that does not register a `RUNTIME_FUNCTION` entry will cause the unwinder to abort when an exception crosses its frame, which is why many injectors either avoid exceptions entirely or register a synthetic unwind record.
 

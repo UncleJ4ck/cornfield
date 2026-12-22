@@ -72,4 +72,4 @@ You can do the same when targeting someone. Start by grabbing everything visible
 
 Plot twist: be a dog inside a sheep costume to take down the wolf if he tries to take advantage of you.
 
-![don't use the internet to stay safe — until next time]({{ '/assets/img/posts/social-3.png' | relative_url }})
+![don't use the internet to stay safe, until next time]({{ '/assets/img/posts/social-3.png' | relative_url }})
