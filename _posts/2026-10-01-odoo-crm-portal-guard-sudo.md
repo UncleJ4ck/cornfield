@@ -214,10 +214,6 @@ So everything in this post is still true of the shipping code seven months after
 
 One note on the contrast with my other findings, since this one was closed on policy rather than on mechanism. The three posts where Odoo shipped a fix all had either an unauthenticated attacker or a portal attacker. Every finding of mine with an internal-user attacker was closed accepted risk or informative, this one included. The deciding variable was not severity or quality of proof. It was which side of the employment contract the attacker sat on.
 
-## the pattern
-
-A `sudo()` helper method that wraps both the authorization decision and the privileged action is a bypass whenever the authorization check only tests one caller class. Here `_assert_portal_write_access` gates portal users and ignores internal users, while `sudo()` already elevated. The generalizable question: does every caller class this `sudo()` path serves get its own ownership check, or does one class inherit the elevation without being tested? Grep for `sudo()` in a method that also calls a named access-check function. If the check's condition excludes a caller class, that class gets the action for free.
-
 ## references
 
 - [`website_crm_partner_assign` on GitHub](https://github.com/odoo/odoo/tree/19.0/addons/website_crm_partner_assign)

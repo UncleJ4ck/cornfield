@@ -252,7 +252,7 @@ The **Import Address Table (IAT)** is populated by the loader when the PE is map
 | 12 | `IMAGE_DIRECTORY_ENTRY_IAT` | IAT range (used by loader to mark pages RO after binding) |
 | 14 | `IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR` | CLR/.NET metadata |
 
-Entries 7, 8, 11, and 13 exist but are rarely populated in modern PE files. Security (index 4) uses a **file offset**, not an RVA. The only directory that does, because the Authenticode signature covers the mapped image and must be located before mapping.
+Entries 7, 8, 11, and 13 exist but are rarely populated in modern PE files. Security (index 4) is the only one that holds a **file offset** instead of an RVA, because the certificate table is appended to the file and never mapped into memory.
 
 Index 3 (exception directory) is critical for x64: it is the `RUNTIME_FUNCTION` array that tells the unwinder where each function's prologue, epilogue, and frame data are. Shellcode that does not register a `RUNTIME_FUNCTION` entry will cause the unwinder to abort when an exception crosses its frame, which is why many injectors either avoid exceptions entirely or register a synthetic unwind record.
 

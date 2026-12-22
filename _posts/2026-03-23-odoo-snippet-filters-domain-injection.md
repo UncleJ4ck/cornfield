@@ -278,10 +278,6 @@ assert all(condition.field_expr in request.env['website.snippet.filter']._fields
 
 So Odoo does validate domain fields, on the editor-facing route where the caller is known. The public route is protected by de-elevation instead. Two different answers to the same input, chosen by who is calling.
 
-## the pattern
-
-A public endpoint that accepts a structured query (an ORM domain, a GraphQL filter, a search DSL) and de-elevates before executing it is only safe if de-elevation covers every path the query can take. Here the product search was de-elevated, but the server action that wraps it was not, so an attacker who could not read the model directly could still read it through the wrapper. Grep for `sudo(False)` or `with_user()` calls that sit inside a broader `sudo()` block: the outer elevation survives unless the inner de-elevation covers every branch.
-
 ## references
 
 - [website_snippet_filter (website_sale, 19.0)](https://github.com/odoo/odoo/blob/0f577f1d3a9bf80991b043695bfde9510593e301/addons/website_sale/models/website_snippet_filter.py)

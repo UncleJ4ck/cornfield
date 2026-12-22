@@ -204,10 +204,6 @@ A tool writeup that only lists wins is a sales page. Here is where it stops.
 - **The hardest integrity checks.** The anti-PairIP hook gets an agent past the antidebugger, but PairIP's in-memory `.text` hash is a separate wall it does not touch: that hash still catches friTap's inline hooks, so against the most hardened apps a capture comes back with no keys. That is exactly the case hwbp and mempatch exist for, because neither places a hook, but it is per-build reverse engineering, not a button.
 - **Stock non-rooted phones for the zero-injection rungs.** Cross-process `perf_event_open` and another process's `/proc/pid/mem` both need `ptrace_may_access` to pass, which off a rooted device means same-uid or `CAP_SYS_PTRACE`, and stock Android ships `perf_event_paranoid=3` with SELinux enforcing. hwbp and mempatch are a rooted-or-emulator capability. On a stock phone the answer is still the repackage path.
 
-## the shape of the problem
-
-Every unpinning technique I found online assumes you can put something inside the app. A re-signed APK, a Frida agent, an inline hook. The moment the app ships integrity checks, that assumption breaks and the whole ladder falls. The productive direction was not a better injection technique. It was removing injection from the requirement entirely and working from outside the process, through the kernel's debug registers and `/proc/pid/mem`. The hardware breakpoint and the memory flip both follow the same principle: the observation should not alter the thing being observed. That is not an Android insight. It is a measurement one, and it generalizes to any instrumentation problem where the target is built to detect the instrument.
-
 ## the repos
 
 - **declaw**, the tool: [github.com/UncleJ4ck/declaw](https://github.com/UncleJ4ck/declaw). Patch, capture, hwbp, and mempatch, with `auto` reading the app's stack and picking the rung.

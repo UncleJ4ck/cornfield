@@ -183,10 +183,6 @@ What I am not claiming: I have not re-run the exploit against current source. I 
 
 Worth noting how those comments read. They are written as answers to a specific attack rather than as general hardening, which usually means someone reproduced the concrete thing.
 
-## the pattern
-
-A shared credential (one token for the whole restaurant, one API key for the whole tenant) means the server cannot distinguish callers. Any endpoint behind that credential has to treat every field it returns and every write it accepts as shared-room visible. The PII was the loud bug; the write primitive underneath was the real one. When the access model is "everyone holds the same secret", the question is not "can they authenticate" but "what can they address", and sequential or leaked identifiers answer that for the attacker.
-
 ## references
 
 - [pos_self_order controller on GitHub](https://github.com/odoo/odoo/blob/0f577f1d3a9bf80991b043695bfde9510593e301/addons/pos_self_order/controllers/orders.py)
